@@ -1,0 +1,19 @@
+name: embeddable-widget-lead-capture-platform
+version: 1
+stack:
+  backend: FastAPI
+  database: PostgreSQL
+  orm: SQLAlchemy
+  migrations: Alembic
+  authentication: JWT
+  deployment: Docker Compose
+features:
+  - tenant-isolated-widget-crud
+  - versioned-javascript-embed
+  - cross-origin-public-submissions
+  - submission-validation
+  - honeypot-spam-protection
+  - per-widget-ip-rate-limiting
+  - geo-provider-fallback
+  - owner-dashboard
+  - background-jobs-with-retries

@@ -277,7 +277,6 @@ def public_submission_preflight(
 async def create_public_submission(
     public_id: str,
     request: Request,
-    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ) -> Response:
     widget = _find_widget(public_id, db)
@@ -346,7 +345,6 @@ async def create_public_submission(
     db.commit()
     db.refresh(submission)
 
-    background_tasks.add_task(_safe_notification, {"submission_id": str(submission.id)})
     return JSONResponse(
         {"status": "accepted", "submission_id": str(submission.id)},
         status_code=201,
