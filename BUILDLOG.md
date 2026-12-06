@@ -23,3 +23,16 @@
 - Added IP hashing and best-effort geo provider fallback; local/private IPs are not sent to geo services.
 - Added a persisted notification job record and a failure-isolated console notification task.
 - Verification must be recorded after running the public widget tests and browser proof.
+
+## Phase 4 — Completed
+
+- Implemented owner dashboard summary and submission endpoints.
+- Implemented background job worker.
+- Added retry handling for failed background jobs.
+- Added Docker Compose worker service.
+- Added LICENSE and capstone.yaml.
+- Verified API health and dashboard routes.
+- Automated tests: 12 passed.
+- Commit: 78c2f6c.
+
+Note: Actual email and webhook delivery remain future work.

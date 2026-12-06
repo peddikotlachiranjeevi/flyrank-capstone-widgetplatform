@@ -39,3 +39,23 @@ This is an educational capstone. The initial scope targets local development and
 Rate-limit caveat: the current fixed-window counter is process-local for this single-process learning deployment. A multi-instance production deployment should use a shared store such as Redis.
 
 A plain second-origin demo page can be served with `python -m http.server 5500` from the `demo-site` directory from the repository root after replacing the placeholder widget ID in `demo-site/index.html`.
+## Phase 4 — Dashboard and Background Worker
+
+- Added authenticated dashboard summary API.
+- Added tenant-scoped submission listing API.
+- Added a Docker background worker.
+- Added background job processing and retry handling.
+- Added project LICENSE and capstone.yaml.
+
+### Dashboard endpoints
+- GET /api/v1/dashboard/summary
+- GET /api/v1/dashboard/submissions
+
+### Verification
+- Automated tests: 12 passed.
+- API health endpoint: passed.
+- PostgreSQL Docker container: healthy.
+- Customer contact form submission: verified.
+
+### Notification limitation
+Background jobs currently use console notification processing. Actual SMTP email and webhook delivery are not implemented.
