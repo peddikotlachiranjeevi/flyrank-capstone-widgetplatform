@@ -6,3 +6,12 @@
 - Decisions: keep the widget minimal, enforce tenant isolation in backend queries, and make geo enrichment and notifications non-critical.
 - Corrections: all implementation and test claims remain pending until verified by actual code and command output.
 - Next: implement the project scaffold, persistence models, authentication, and widget CRUD.
+
+## Phase 2 — Owner authentication and widget CRUD
+- Added tenant signup and login with JWT bearer tokens.
+- Passwords are hashed using Argon2.
+- Added authenticated widget create, list, retrieve, update, and delete endpoints.
+- Scoped widget queries to the authenticated tenant.
+- Verified invalid signup data, duplicate accounts, invalid origins, and duplicate field keys.
+- Evidence: 4 pytest tests passed, including cross-tenant read and update rejection.
+- API: `/health` returned `ok`; OpenAPI exposes authentication and widget routes.

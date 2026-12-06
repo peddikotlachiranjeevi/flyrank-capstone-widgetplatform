@@ -16,3 +16,14 @@ Status: Phase 1 — pending implementation.
 | All geo providers down still stores | Test output to be added | Pending |
 | Notification failure does not undo storage | Worker test to be added | Pending |
 | Dashboard stats and submissions | API test output to be added | Pending |
+
+## Phase 2 — Owner authentication and widget CRUD
+| Requirement | Evidence | Status |
+|---|---|---|
+| Signup and login | `test_signup_login_and_widget_crud_are_tenant_isolated` | Passed |
+| Unauthorized widget access rejected | Pytest authentication test | Passed |
+| Tenant A cannot list tenant B widgets | Cross-tenant pytest assertion | Passed |
+| Tenant A cannot read or update tenant B widget | Cross-tenant pytest assertions | Passed |
+| Widget CRUD | Pytest create, list, update, delete assertions | Passed |
+| Signup and widget input validation | Two pytest validation tests | Passed |
+| PostgreSQL readiness | `GET /ready` returned `ready / connected` | Passed |

@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: widget
+      POSTGRES_PASSWORD: widget_dev_only
+      POSTGRES_DB: widgetplatform
+    ports:
+      - "5432:5432"
+    volumes:
+      - widget_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U widget -d widgetplatform"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build: .
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://widget:widget_dev_only@db:5432/widgetplatform
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-before-use}
+      API_PUBLIC_BASE_URL: http://localhost:8001
+    ports:
+      - "8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./app:/code/app
+      - ./migrations:/code/migrations
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]
+
+volumes:
+  widget_postgres_data:
