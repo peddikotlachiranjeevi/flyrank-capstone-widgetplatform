@@ -1,4 +1,4 @@
-﻿# Embeddable Widget & Lead-Capture Platform
+# Embeddable Widget & Lead-Capture Platform
 
 A backend platform for creating embeddable signup and contact widgets. Customers install a widget using one script tag. Visitor submissions are validated, spam-filtered, enriched where possible, stored, and exposed through a tenant-isolated dashboard API.
 
@@ -25,3 +25,17 @@ See [BUILDLOG.md](BUILDLOG.md) for an honest record of AI assistance, correction
 
 ## Limitations
 This is an educational capstone. The initial scope targets local development and deterministic tests, not a production multi-region service.
+
+## Public widget delivery (Phase 3 in progress)
+
+- `GET /widget.js?id={public_id}` returns the lightweight embed bootstrap.
+- `GET /assets/widget.v1.js` serves the immutable, versioned browser bundle.
+- `GET /api/v1/public/widgets/{public_id}/config` returns a short-lived cached configuration with an ETag.
+- `OPTIONS` and `POST /api/v1/public/widgets/{public_id}/submissions` implement allowlisted cross-origin preflight and lead capture.
+- Public submissions enforce configured field rules, a 16 KiB body limit, an in-process per-IP/per-widget fixed-window rate limit, and a honeypot.
+- Geolocation tries ip-api.com and then ipapi.co. Local/private IPs and provider failures simply produce no geo values.
+- A notification job is recorded and the console notification is executed as a failure-isolated background task.
+
+Rate-limit caveat: the current fixed-window counter is process-local for this single-process learning deployment. A multi-instance production deployment should use a shared store such as Redis.
+
+A plain second-origin demo page can be served with `python -m http.server 5500` from the `demo-site` directory from the repository root after replacing the placeholder widget ID in `demo-site/index.html`.

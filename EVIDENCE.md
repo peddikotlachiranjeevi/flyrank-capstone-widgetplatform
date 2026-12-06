@@ -27,3 +27,17 @@ Status: Phase 1 — pending implementation.
 | Widget CRUD | Pytest create, list, update, delete assertions | Passed |
 | Signup and widget input validation | Two pytest validation tests | Passed |
 | PostgreSQL readiness | `GET /ready` returned `ready / connected` | Passed |
+
+## Phase 3 â€” Public delivery and submission (pending local verification)
+| Requirement | Evidence | Status |
+|---|---|---|
+| One-line embed bootstrap | `GET /widget.js?id=...` test | Pending |
+| Versioned bundle and cache headers | `GET /assets/widget.v1.js` test | Pending |
+| Cached public config and ETag | config 200/304 test | Pending |
+| CORS preflight and cross-origin submission | OPTIONS + POST test | Pending |
+| Disallowed origins rejected | origin allowlist test | Pending |
+| Invalid and oversized payloads rejected | validation + 413 tests | Pending |
+| Rate limit returns 429 | burst test | Pending |
+| Honeypot blocks bot submission | honeypot 202 test | Pending |
+| Geo provider A â†’ B fallback and total failure | deterministic async provider test | Pending |
+| Notification failure does not break storage response | failure-injection test | Pending |
